@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin Panel — Rogue Gaming</title>
+  <link rel="stylesheet" href="../css/style.css"/>
+  <link rel="stylesheet" href="admin.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet"/>
+</head>
+<body class="admin-body">
+
+<!-- LOGIN SCREEN -->
+<div id="loginScreen" class="login-screen">
+  <div class="login-card">
+    <div class="login-logo">
+      <div class="brand-logo">R</div>
+    </div>
+    <div class="login-title">ADMIN PANEL</div>
+    <div class="login-sub">ROGUE GAMING</div>
+    <div class="form-group">
+      <label>PASSWORD</label>
+      <input type="password" id="loginPass" placeholder="Enter admin password" onkeydown="if(event.key==='Enter')doLogin()"/>
+    </div>
+    <button class="place-order-btn" onclick="doLogin()">ENTER →</button>
+    <div class="login-err" id="loginErr"></div>
+  </div>
+</div>
+
+<!-- ADMIN PANEL -->
+<div id="adminPanel" class="admin-panel" style="display:none">
+
+  <!-- Sidebar -->
+  <aside class="admin-sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-logo">R</div>
+      <span>ROGUE<span class="brand-sub">ADMIN</span></span>
+    </div>
+    <nav class="sidebar-nav">
+      <button class="snav-item active" data-tab="products">
+        <span class="snav-icon">📦</span> Products
+      </button>
+      <button class="snav-item" data-tab="add">
+        <span class="snav-icon">➕</span> Add Product
+      </button>
+      <button class="snav-item" data-tab="orders">
+        <span class="snav-icon">🛒</span> Orders
+        <span class="orders-badge" id="ordBadge">0</span>
+      </button>
+    </nav>
+    <div class="sidebar-footer">
+      <a href="../index.html" class="back-link">← View Store</a>
+      <button class="logout-btn" onclick="doLogout()">Logout</button>
+    </div>
+  </aside>
+
+  <!-- Main content -->
+  <main class="admin-main">
+
+    <!-- Products Tab -->
+    <div class="admin-tab active" id="tab-products">
+      <div class="tab-header">
+        <h2>PRODUCTS</h2>
+        <button class="red-btn" onclick="switchTab('add')">+ Add Product</button>
+      </div>
+      <div class="admin-product-grid" id="adminProductGrid"></div>
+    </div>
+
+    <!-- Add Product Tab -->
+    <div class="admin-tab" id="tab-add">
+      <div class="tab-header">
+        <h2 id="addTabTitle">ADD PRODUCT</h2>
+      </div>
+      <div class="add-form">
+        <input type="hidden" id="editId"/>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Product Name *</label>
+            <input type="text" id="pName" placeholder="e.g. Rogue Pro Mouse"/>
+          </div>
+          <div class="form-group">
+            <label>Category *</label>
+            <select id="pCat">
+              <option value="keyboards">Keyboards</option>
+              <option value="mice">Mice</option>
+              <option value="headsets">Headsets</option>
+              <option value="monitors">Monitors</option>
+              <option value="chairs">Chairs</option>
+              <option value="controllers">Controllers</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Price (USD) *</label>
+            <input type="number" id="pPrice" placeholder="99.99" min="0" step="0.01"/>
+          </div>
+          <div class="form-group">
+            <label>Badge</label>
+            <select id="pBadge">
+              <option value="">None</option>
+              <option value="NEW">NEW</option>
+              <option value="HOT">HOT</option>
+              <option value="SALE">SALE</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Description *</label>
+          <textarea id="pDesc" placeholder="Short product description..."></textarea>
+        </div>
+        <div class="form-group">
+          <label>Image URL</label>
+          <input type="url" id="pImage" placeholder="https://..."/>
+          <div class="img-preview-wrap">
+            <img id="imgPreview" src="" alt="" style="display:none"/>
+            <span id="imgPlaceholder" class="img-placeholder">Image preview will appear here</span>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button class="ghost-btn" onclick="clearForm()">CLEAR</button>
+          <button class="red-btn" id="saveBtn" onclick="saveProduct()">SAVE PRODUCT</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Orders Tab -->
+    <div class="admin-tab" id="tab-orders">
+      <div class="tab-header">
+        <h2>ORDERS</h2>
+        <div class="tab-header-right">
+          <span id="ordersTotal" class="orders-total-label"></span>
+          <button class="ghost-btn" onclick="clearAllOrders()">Clear All</button>
+        </div>
+      </div>
+      <div id="ordersList"></div>
+    </div>
+
+  </main>
+</div>
+
+<script src="../js/data.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>

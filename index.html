@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Rogue Gaming</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+<!-- LOADING SCREEN -->
+<div id="loader">
+  <div class="loader-inner">
+    <div class="logo-big">
+      <div class="r-logo">R</div>
+    </div>
+    <div class="loader-bar-wrap"><div class="loader-bar"></div></div>
+    <div class="loader-text">ROGUE GAMING</div>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header id="header">
+  <div class="header-inner">
+    <a class="brand" href="index.html">
+      <div class="brand-logo">R</div>
+      <span class="brand-name">ROGUE<span class="brand-sub">GAMING</span></span>
+    </a>
+    <nav class="main-nav">
+      <a href="#" class="nav-link active" data-cat="all">All</a>
+      <a href="#" class="nav-link" data-cat="keyboards">Keyboards</a>
+      <a href="#" class="nav-link" data-cat="mice">Mice</a>
+      <a href="#" class="nav-link" data-cat="headsets">Headsets</a>
+      <a href="#" class="nav-link" data-cat="monitors">Monitors</a>
+      <a href="#" class="nav-link" data-cat="chairs">Chairs</a>
+      <a href="#" class="nav-link" data-cat="controllers">Controllers</a>
+    </nav>
+    <div class="header-actions">
+      <div class="search-wrap">
+        <input type="text" id="searchInput" placeholder="Search products..."/>
+        <span class="search-icon">⌕</span>
+      </div>
+      <button class="cart-btn" id="cartBtn">
+        <span class="cart-icon">🛒</span>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-tag">NEW ARRIVALS 2025</div>
+    <h1 class="hero-title">DOMINATE<br/><span class="red-text">THE GAME</span></h1>
+    <p class="hero-sub">Pro-grade gaming gear for elite players. No compromises.</p>
+    <button class="hero-cta" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">SHOP NOW <span>→</span></button>
+  </div>
+  <div class="hero-deco">
+    <div class="deco-circle c1"></div>
+    <div class="deco-circle c2"></div>
+    <div class="deco-line"></div>
+  </div>
+</section>
+
+<!-- CATEGORY PILLS -->
+<div class="cat-strip" id="catStrip">
+  <div class="cat-strip-inner">
+    <button class="cat-pill active" data-cat="all">🎮 All Products</button>
+    <button class="cat-pill" data-cat="keyboards">⌨️ Keyboards</button>
+    <button class="cat-pill" data-cat="mice">🖱️ Mice</button>
+    <button class="cat-pill" data-cat="headsets">🎧 Headsets</button>
+    <button class="cat-pill" data-cat="monitors">🖥️ Monitors</button>
+    <button class="cat-pill" data-cat="chairs">🪑 Chairs</button>
+    <button class="cat-pill" data-cat="controllers">🕹️ Controllers</button>
+  </div>
+</div>
+
+<!-- PRODUCTS -->
+<section class="products-section" id="products">
+  <div class="section-header">
+    <h2 class="section-title">PRODUCTS</h2>
+    <div class="section-line"></div>
+    <span class="product-count" id="productCount">0 items</span>
+  </div>
+  <div class="products-grid" id="productsGrid"></div>
+</section>
+
+<!-- CART SIDEBAR -->
+<div class="cart-overlay" id="cartOverlay"></div>
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-header">
+    <h3>YOUR CART</h3>
+    <button class="cart-close" id="cartClose">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-footer">
+    <div class="cart-total">
+      <span>TOTAL</span>
+      <span id="cartTotal">$0.00</span>
+    </div>
+    <button class="checkout-btn" id="checkoutBtn">CHECKOUT →</button>
+  </div>
+</div>
+
+<!-- CHECKOUT MODAL -->
+<div class="modal-overlay" id="checkoutModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>CHECKOUT</h3>
+      <button class="modal-close" id="modalClose">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="order-summary" id="orderSummaryList"></div>
+      <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" id="custName" placeholder="John Doe"/>
+      </div>
+      <div class="form-group">
+        <label>Phone Number</label>
+        <input type="tel" id="custPhone" placeholder="+998 90 123 45 67"/>
+      </div>
+      <div class="form-group">
+        <label>Delivery Address</label>
+        <textarea id="custAddress" placeholder="City, Street, House number..."></textarea>
+      </div>
+      <div class="form-group">
+        <label>Payment Method</label>
+        <div class="payment-opts">
+          <label class="pay-opt"><input type="radio" name="pay" value="cash" checked/> Cash on Delivery</label>
+          <label class="pay-opt"><input type="radio" name="pay" value="card"/> Card</label>
+          <label class="pay-opt"><input type="radio" name="pay" value="payme"/> Payme</label>
+        </div>
+      </div>
+      <button class="place-order-btn" id="placeOrderBtn">PLACE ORDER</button>
+    </div>
+  </div>
+</div>
+
+<!-- SUCCESS MODAL -->
+<div class="modal-overlay" id="successModal">
+  <div class="modal success-modal">
+    <div class="success-icon">✓</div>
+    <h3>ORDER PLACED!</h3>
+    <p id="successMsg">Your order has been received.</p>
+    <button class="place-order-btn" id="successOk">CONTINUE SHOPPING</button>
+  </div>
+</div>
+
+<!-- BOTTOM NAV -->
+<nav class="bottom-nav">
+  <a href="index.html" class="bnav-item active">
+    <span class="bnav-icon">🏠</span>
+    <span>Home</span>
+  </a>
+  <button class="bnav-item" id="cartBtnBottom">
+    <span class="bnav-icon">🛒</span>
+    <span>Cart <span id="cartCountBottom">0</span></span>
+  </button>
+  <a href="#products" class="bnav-item">
+    <span class="bnav-icon">🎮</span>
+    <span>Gear</span>
+  </a>
+  <a href="admin/index.html" class="bnav-item">
+    <span class="bnav-icon">⚙️</span>
+    <span>Admin</span>
+  </a>
+</nav>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="brand-logo sm">R</div>
+      <span>ROGUE GAMING</span>
+    </div>
+    <p class="footer-copy">© 2025 Rogue Gaming. All rights reserved.</p>
+    <div class="footer-links">
+      <a href="#">Terms</a>
+      <a href="#">Privacy</a>
+      <a href="#">Contact</a>
+    </div>
+  </div>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
